@@ -1,0 +1,591 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="9/22/2026 8:20:34 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName=""
+  DTS:CreatorName=""
+  DTS:DTSID="{DBA07128-98B0-4F1F-AC36-A191016296D9}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="9226"
+  DTS:ObjectName="Ex_Productos"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="15"
+  DTS:VersionGUID="{8229A2FE-E1A8-4B95-B2CE-43AA4574C4E6}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT Extraccion"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{9AB49DF6-9A20-44EB-A93A-C57CA7723F2B}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT Extraccion"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT Extraccion\Audit"
+              componentClassID="Microsoft.Lineage"
+              contactInfo="Audit;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Includes data about the environment in which the package runs. Map system variables to new output columns. For example, add the name of the computer and operator to the data flow."
+              name="Audit">
+              <inputs>
+                <input
+                  refId="Package\DFT Extraccion\Audit.Inputs[Audit Input 1]"
+                  name="Audit Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Extraccion\Audit.Outputs[Audit Output 1]"
+                  exclusionGroup="1"
+                  name="Audit Output 1"
+                  synchronousInputId="Package\DFT Extraccion\Audit.Inputs[Audit Input 1]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Extraccion\Audit.Outputs[Audit Output 1].Columns[BAT_Ext]"
+                      dataType="date"
+                      lineageId="Package\DFT Extraccion\Audit.Outputs[Audit Output 1].Columns[BAT_Ext]"
+                      name="BAT_Ext">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies which audit item this column produces."
+                          name="LineageItemSelected"
+                          typeConverter="LineageItemSelected">4</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Extraccion\DE SQL Staging Ex_Productos"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="DE SQL Staging Ex_Productos"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[Ex_Productos]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Extraccion\DE SQL Staging Ex_Productos.Connections[OleDbConnection]"
+                  connectionManagerID="{917803CD-BBFB-460B-9AEF-EDDB2FEA4AC5}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[cnx_Staging_EIA]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Extraccion\DE SQL Staging Ex_Productos.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Extraccion\DE SQL Staging Ex_Productos.Inputs[OLE DB Destination Input].Columns[IdProducto]"
+                      cachedDataType="i4"
+                      cachedName="IdProducto"
+                      externalMetadataColumnId="Package\DFT Extraccion\DE SQL Staging Ex_Productos.Inputs[OLE DB Destination Input].ExternalColumns[IdProducto]"
+                      lineageId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Output].Columns[IdProducto]" />
+                    <inputColumn
+                      refId="Package\DFT Extraccion\DE SQL Staging Ex_Productos.Inputs[OLE DB Destination Input].Columns[Nombre]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="Nombre"
+                      externalMetadataColumnId="Package\DFT Extraccion\DE SQL Staging Ex_Productos.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      lineageId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Output].Columns[Nombre]" />
+                    <inputColumn
+                      refId="Package\DFT Extraccion\DE SQL Staging Ex_Productos.Inputs[OLE DB Destination Input].Columns[IdCategoria]"
+                      cachedDataType="i4"
+                      cachedName="IdCategoria"
+                      externalMetadataColumnId="Package\DFT Extraccion\DE SQL Staging Ex_Productos.Inputs[OLE DB Destination Input].ExternalColumns[IdCategoria]"
+                      lineageId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Output].Columns[IdCategoria]" />
+                    <inputColumn
+                      refId="Package\DFT Extraccion\DE SQL Staging Ex_Productos.Inputs[OLE DB Destination Input].Columns[Descontinuado]"
+                      cachedDataType="bool"
+                      cachedName="Descontinuado"
+                      externalMetadataColumnId="Package\DFT Extraccion\DE SQL Staging Ex_Productos.Inputs[OLE DB Destination Input].ExternalColumns[Descontinuado]"
+                      lineageId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Output].Columns[Descontinuado]" />
+                    <inputColumn
+                      refId="Package\DFT Extraccion\DE SQL Staging Ex_Productos.Inputs[OLE DB Destination Input].Columns[BAT_Ext]"
+                      cachedDataType="date"
+                      cachedName="BAT_Ext"
+                      externalMetadataColumnId="Package\DFT Extraccion\DE SQL Staging Ex_Productos.Inputs[OLE DB Destination Input].ExternalColumns[BAT_Ext]"
+                      lineageId="Package\DFT Extraccion\Audit.Outputs[Audit Output 1].Columns[BAT_Ext]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Extraccion\DE SQL Staging Ex_Productos.Inputs[OLE DB Destination Input].ExternalColumns[IdProducto]"
+                      dataType="i4"
+                      name="IdProducto" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Extraccion\DE SQL Staging Ex_Productos.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      dataType="wstr"
+                      length="40"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Extraccion\DE SQL Staging Ex_Productos.Inputs[OLE DB Destination Input].ExternalColumns[IdCategoria]"
+                      dataType="i4"
+                      name="IdCategoria" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Extraccion\DE SQL Staging Ex_Productos.Inputs[OLE DB Destination Input].ExternalColumns[Descontinuado]"
+                      dataType="bool"
+                      name="Descontinuado" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Extraccion\DE SQL Staging Ex_Productos.Inputs[OLE DB Destination Input].ExternalColumns[BAT_Ext]"
+                      dataType="dbTimeStamp"
+                      name="BAT_Ext" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Extraccion\DE SQL Staging Ex_Productos.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT Extraccion\DE SQL Staging Ex_Productos.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Extraccion\DE SQL Staging Ex_Productos.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Extraccion\DE SQL Staging Ex_Productos.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Extraccion\DE SQL Staging Ex_Productos.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Extraccion\DE SQL Staging Ex_Productos.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Extraccion\OR SQL Norte Productos"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OR SQL Norte Productos"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT IdProducto, Nombre, IdCategoria, Descontinuado
+FROM dbo.Productos;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Extraccion\OR SQL Norte Productos.Connections[OleDbConnection]"
+                  connectionManagerID="{2944DD02-0AF3-4BD4-AFC5-48E6C409208B}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[cnx_Norte]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Output].Columns[IdProducto]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Output].ExternalColumns[IdProducto]"
+                      lineageId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Output].Columns[IdProducto]"
+                      name="IdProducto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      length="40"
+                      lineageId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      name="Nombre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Output].Columns[IdCategoria]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Output].ExternalColumns[IdCategoria]"
+                      lineageId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Output].Columns[IdCategoria]"
+                      name="IdCategoria"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Output].Columns[Descontinuado]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Output].ExternalColumns[Descontinuado]"
+                      lineageId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Output].Columns[Descontinuado]"
+                      name="Descontinuado"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Output].ExternalColumns[IdProducto]"
+                      dataType="i4"
+                      name="IdProducto" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      dataType="wstr"
+                      length="40"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Output].ExternalColumns[IdCategoria]"
+                      dataType="i4"
+                      name="IdCategoria" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Output].ExternalColumns[Descontinuado]"
+                      dataType="bool"
+                      name="Descontinuado" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                    <outputColumn
+                      refId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Error Output].Columns[IdProducto]"
+                      dataType="i4"
+                      lineageId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Error Output].Columns[IdProducto]"
+                      name="IdProducto" />
+                    <outputColumn
+                      refId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      dataType="wstr"
+                      length="40"
+                      lineageId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      name="Nombre" />
+                    <outputColumn
+                      refId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Error Output].Columns[IdCategoria]"
+                      dataType="i4"
+                      lineageId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Error Output].Columns[IdCategoria]"
+                      name="IdCategoria" />
+                    <outputColumn
+                      refId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Error Output].Columns[Descontinuado]"
+                      dataType="bool"
+                      lineageId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Error Output].Columns[Descontinuado]"
+                      name="Descontinuado" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT Extraccion.Paths[Audit Output 1]"
+              endId="Package\DFT Extraccion\DE SQL Staging Ex_Productos.Inputs[OLE DB Destination Input]"
+              name="Audit Output 1"
+              startId="Package\DFT Extraccion\Audit.Outputs[Audit Output 1]" />
+            <path
+              refId="Package\DFT Extraccion.Paths[OLE DB Source Output]"
+              endId="Package\DFT Extraccion\Audit.Inputs[Audit Input 1]"
+              name="OLE DB Source Output"
+              startId="Package\DFT Extraccion\OR SQL Norte Productos.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\TSQL Borrar Staging"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{E4B68068-6B68-4341-B519-2AFCA14D1432}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="TSQL Borrar Staging"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{917803CD-BBFB-460B-9AEF-EDDB2FEA4AC5}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.Ex_Productos;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción]"
+      DTS:CreationName=""
+      DTS:DTSID="{6C4DDC7D-FCB5-4EC5-AD00-93AAF181A11E}"
+      DTS:From="Package\TSQL Borrar Staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción"
+      DTS:To="Package\DFT Extraccion" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="150.666666666667,42.6666666666667"
+          Id="Package\DFT Extraccion"
+          TopLeft="53.906247590203,91.8124956220391" />
+        <NodeLayout
+          Size="176,42.6666666666667"
+          Id="Package\TSQL Borrar Staging"
+          TopLeft="45.4687479673886,16.7374992018938" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción]"
+          TopLeft="131.354164445462,59.4041658685605">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32.4083297534786"
+              Start="0,0"
+              End="0,24.9083297534786">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.9083297534786" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT Extraccion">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="194.666666666667,42.6666666666667"
+          Id="Package\DFT Extraccion\OR SQL Norte Productos"
+          TopLeft="54.9999975413085,20.7999990081787" />
+        <NodeLayout
+          Size="104,42.6666666666667"
+          Id="Package\DFT Extraccion\Audit"
+          TopLeft="89.3749960046263,116.349994452" />
+        <EdgeLayout
+          Id="Package\DFT Extraccion.Paths[OLE DB Source Output]"
+          TopLeft="152.333330874642,63.4666656748454">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-10.9583348700155,52.8833287771545"
+              Start="0,0"
+              End="-10.9583348700155,45.3833287771545">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.4416643885773" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,22.4416643885773"
+                    Point2="0,26.4416643885773"
+                    Point3="-4,26.4416643885773" />
+                  <mssgle:LineSegment
+                    End="-6.95833487001548,26.4416643885773" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-6.95833487001548,26.4416643885773"
+                    Point2="-10.9583348700155,26.4416643885773"
+                    Point3="-10.9583348700155,30.4416643885773" />
+                  <mssgle:LineSegment
+                    End="-10.9583348700155,45.3833287771545" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="220,42.6666666666667"
+          Id="Package\DFT Extraccion\DE SQL Staging Ex_Productos"
+          TopLeft="39.8749984633178,203.749990546704" />
+        <EdgeLayout
+          Id="Package\DFT Extraccion.Paths[Audit Output 1]"
+          TopLeft="141.374996004626,159.016661118667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="8.50000245869143,44.7333294280371"
+              Start="0,0"
+              End="8.50000245869143,37.2333294280371">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.3666647140185" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,18.3666647140185"
+                    Point2="0,22.3666647140185"
+                    Point3="4,22.3666647140185" />
+                  <mssgle:LineSegment
+                    End="4.50000245869143,22.3666647140185" />
+                  <mssgle:CubicBezierSegment
+                    Point1="4.50000245869143,22.3666647140185"
+                    Point2="8.50000245869143,22.3666647140185"
+                    Point3="8.50000245869143,26.3666647140185" />
+                  <mssgle:LineSegment
+                    End="8.50000245869143,37.2333294280371" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Extraccion\OR SQL Norte Productos">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Extraccion\DE SQL Staging Ex_Productos">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
