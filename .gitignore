@@ -1,0 +1,16 @@
+# Archivos de Visual Studio y SSIS que dependen de cada equipo
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.dtproj.user
+
+# Bases de datos y respaldos (pesados, y pueden tener datos privados)
+*.bak
+*.mdf
+*.ldf
+
+# Claves y configuración local
+.env
+*.local.*
